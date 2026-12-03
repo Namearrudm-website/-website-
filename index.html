@@ -75,7 +75,7 @@ function formatIssueDate(v){if(!v)return'Not available';let p=String(v).split('-
 async function searchCertificate(){
  const input=$('slInput').value.trim(),out=$('result'),btn=$('searchButton');if(!input){alert('Please enter Certificate Number.');return}
  out.classList.remove('hidden');out.innerHTML='<div class="bg-white rounded-3xl shadow-xl p-8 text-center">Searching certificate...</div>';btn.disabled=true;
- try{const {data:result,error}=await supabaseClient.functions.invoke('verify-certificate',{
+ try{const {data:result,error}=await supabaseClient.functions.invoke('hyper-function',{
   body:{certificate_number:input}
 });
 const data=result?.data;if(error)throw error;
