@@ -97,8 +97,13 @@ else{
  </div>`;
 }
 
- }catch(err){console.error(err);out.innerHTML='<div class="bg-white rounded-3xl shadow-xl p-8 text-center border-t-4 border-red-500"><h3 class="text-xl font-bold text-red-600">Unable to verify right now</h3><p class="text-gray-600 mt-2">Please try again later or contact JITI Institute.</p></div>'}
- finally{btn.disabled=false}out.scrollIntoView({behavior:'smooth',block:'center'})
+ }catch(err){
+ console.error(err);
+ out.innerHTML=`<div class="bg-white rounded-3xl shadow-xl p-8 text-center border-t-4 border-red-500">
+ <h3 class="text-xl font-bold text-red-600">Unable to verify right now</h3>
+ <p class="text-red-600 mt-2">${escapeHTML(err.message||String(err))}</p>
+ </div>`;
+} finally{btn.disabled=false}out.scrollIntoView({behavior:'smooth',block:'center'})
 }
 $('slInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchCertificate()});
 function showAdminMessage(msg,ok=false){$('adminMessage').textContent=msg;$('adminMessage').className='admin-message show '+(ok?'bg-green-100 text-green-800':'bg-red-100 text-red-800')}
