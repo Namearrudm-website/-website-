@@ -1,990 +1,137 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JITI Institute | Technical & Safety Training Institute</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Roboto,sans-serif;background:#f5f8fc}
-.main-header{background:rgba(255,255,255,.97);backdrop-filter:blur(10px)}
-.hero{position:relative;min-height:590px;background:linear-gradient(90deg,rgba(2,27,67,.95),rgba(3,48,105,.88) 45%,rgba(0,0,0,.35)),url('1000278333.jpg') center/cover no-repeat;overflow:hidden}
-.hero:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:75px;background:linear-gradient(170deg,transparent 48%,#fbbf24 49%,#fbbf24 60%,#0758c9 61%,#0758c9 100%)}
-.hero-content{position:relative;z-index:3}
-.yellow{color:#fbbf24}
-.primary-btn{transition:all .25s}
-.primary-btn:hover{transform:translateY(-3px)}
-.sidebar{transform:translateX(100%);transition:transform .3s}
-.sidebar.open{transform:translateX(0)}
-.feature-strip{background:linear-gradient(90deg,#052c68,#0758c9,#052c68)}
-.course-card{transition:all .3s}
-.course-card:hover{transform:translateY(-7px);box-shadow:0 18px 35px #0002}
-.icon-box{width:65px;height:65px;display:flex;align-items:center;justify-content:center;border-radius:18px}
-.technical-banner{background:linear-gradient(90deg,rgba(2,32,73,.98),rgba(2,57,119,.8)),url('1000278333.jpg') center/cover}
-.technician-image{min-height:330px;background:linear-gradient(#00235026,#00235059),url('1000278333.jpg') center/cover}
-footer{background:radial-gradient(circle at top right,#173c68,#08111e 55%)}
-
-.admin-overlay{display:none;position:fixed;inset:0;z-index:1000;background:#03132bd1;backdrop-filter:blur(5px);overflow-y:auto;padding:16px}
-.admin-overlay.show{display:block}
-.admin-shell{max-width:1280px;margin:16px auto;background:#f3f6fc;border-radius:24px;overflow:hidden;min-height:calc(100vh - 64px);box-shadow:0 30px 90px #0007}
-.admin-top{background:linear-gradient(115deg,#061735 0%,#0b3475 55%,#0758c9 100%);color:white;padding:25px 28px;border-bottom:4px solid #fbbf24}
-.admin-top h2{letter-spacing:.3px}
-.admin-input{width:100%;border:1px solid #d8e1ef;border-radius:11px;padding:12px 14px;background:white;outline:none;transition:.2s}
-.admin-input:focus{border-color:#1765cf;box-shadow:0 0 0 4px #1765cf18}
-.admin-btn{border-radius:11px;padding:10px 15px;font-weight:700;transition:.2s}
-.admin-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.admin-btn:disabled{opacity:.55;cursor:not-allowed}
-.admin-card{background:white;border:1px solid #e4eaf3;border-radius:19px;padding:21px;box-shadow:0 8px 25px #102b5010;transition:transform .2s,box-shadow .2s}
-.admin-card:hover{transform:translateY(-2px);box-shadow:0 13px 30px #102b5018}
-.admin-table th,.admin-table td{padding:14px 15px;text-align:left;border-bottom:1px solid #edf0f5;white-space:nowrap}
-.admin-table th{font-size:12px;text-transform:uppercase;color:#17345f;background:#eaf0fa}
-.admin-table td{font-size:13px;color:#243247}
-.admin-table tbody tr:hover{background:#f5f8ff}
-.admin-message{display:none;padding:11px 14px;border-radius:10px;margin:12px 0;font-size:14px}
-.admin-message.show{display:block}
-
-@media(max-width:640px){
- .hero{min-height:680px}
- .admin-overlay{padding:5px}
- .admin-shell{margin:3px auto;border-radius:16px}
- .admin-top{padding:17px}
- .admin-card{padding:15px}
- .admin-table th,.admin-table td{padding:10px;font-size:12px}
-}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Roboto,sans-serif;background:#f5f8fc}.main-header{background:rgba(255,255,255,.97);backdrop-filter:blur(10px)}
+.hero{position:relative;min-height:590px;background:linear-gradient(90deg,rgba(2,27,67,.95),rgba(3,48,105,.88) 45%,rgba(0,0,0,.35)),url('1000278333.jpg') center/cover no-repeat;overflow:hidden}.hero:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:75px;background:linear-gradient(170deg,transparent 48%,#fbbf24 49%,#fbbf24 60%,#0758c9 61%,#0758c9 100%)}.hero-content{position:relative;z-index:3}.yellow{color:#fbbf24}.primary-btn{transition:all .25s}.primary-btn:hover{transform:translateY(-3px)}.sidebar{transform:translateX(100%);transition:transform .3s}.sidebar.open{transform:translateX(0)}.feature-strip{background:linear-gradient(90deg,#052c68,#0758c9,#052c68)}.course-card{transition:all .3s}.course-card:hover{transform:translateY(-7px);box-shadow:0 18px 35px #0002}.icon-box{width:65px;height:65px;display:flex;align-items:center;justify-content:center;border-radius:18px}.technical-banner{background:linear-gradient(90deg,rgba(2,32,73,.98),rgba(2,57,119,.8)),url('1000278333.jpg') center/cover}.technician-image{min-height:330px;background:linear-gradient(#00235026,#00235059),url('1000278333.jpg') center/cover}footer{background:radial-gradient(circle at top right,#173c68,#08111e 55%)}
+.admin-overlay{display:none;position:fixed;inset:0;z-index:1000;background:#03132bd1;backdrop-filter:blur(5px);overflow-y:auto;padding:16px}.admin-overlay.show{display:block}.admin-shell{max-width:1180px;margin:16px auto;background:#f4f7fc;border-radius:20px;overflow:hidden;min-height:calc(100vh - 64px);box-shadow:0 25px 80px #0006}.admin-top{background:linear-gradient(110deg,#071d43,#0758c9);color:white;padding:20px 24px}.admin-input{width:100%;border:1px solid #d7dfeb;border-radius:10px;padding:11px 12px;background:white;outline:none}.admin-input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb20}.admin-btn{border-radius:10px;padding:10px 15px;font-weight:700}.admin-btn:disabled{opacity:.55}.admin-card{background:white;border:1px solid #e5eaf2;border-radius:15px;padding:18px;box-shadow:0 4px 16px #0f23460a}.admin-table th,.admin-table td{padding:12px 14px;text-align:left;border-bottom:1px solid #edf0f5;white-space:nowrap}.admin-table th{font-size:12px;text-transform:uppercase;color:#64748b;background:#f8fafc}.admin-table td{font-size:13px;color:#243247}.admin-message{display:none;padding:11px 14px;border-radius:10px;margin:12px 0;font-size:14px}.admin-message.show{display:block}@media(max-width:640px){.hero{min-height:680px}.admin-overlay{padding:5px}.admin-shell{margin:3px auto}.admin-top{padding:14px}.admin-card{padding:13px}}
 </style>
 </head>
-
 <body>
-
-<header class="main-header shadow-md sticky top-0 z-40">
-<div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+<header class="main-header shadow-md sticky top-0 z-40"><div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
 <img src="https://i.ibb.co/7x4tFrpG/jiti-logo.png" alt="JITI Institute Logo" class="w-16 h-16 sm:w-20 sm:h-20 object-contain">
-<div class="flex-1 min-w-0">
-<h1 class="text-xl sm:text-3xl font-extrabold text-blue-950">JITI INSTITUTE</h1>
-<p class="text-blue-700 text-[9px] sm:text-sm font-medium">JITI INSTITUTE OF TECHNICAL (OPC) PRIVATE LIMITED</p>
-<p class="text-[8px] sm:text-[10px] text-gray-500">झारखंड सरकार द्वारा मान्यता प्राप्त, An ISO 9001:2015 Certified Institute</p>
-</div>
-<nav class="hidden lg:flex items-center gap-6">
-<a href="#home">Home</a><a href="#profile">Profile</a><a href="#courses">Courses</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
-</nav>
-<button onclick="toggleMenu()" class="bg-blue-900 text-white w-12 h-12 rounded-xl text-xl"><i class="fas fa-bars"></i></button>
-</div>
-</header>
-
-<div id="sidebar" class="sidebar fixed top-0 right-0 h-full w-80 max-w-[90vw] bg-white shadow-2xl z-50 overflow-y-auto">
-<div class="p-6">
-<button onclick="closeMenu()" class="float-right text-3xl text-gray-500"><i class="fas fa-times"></i></button>
-<div class="clear-both pt-10 space-y-5">
-<a href="#home" onclick="closeMenu()" class="block text-lg font-semibold">Home</a>
-<a href="#profile" onclick="closeMenu()" class="block text-lg font-semibold">Institute Profile</a>
-<a href="#courses" onclick="closeMenu()" class="block text-lg font-semibold">Courses</a>
-<a href="#services" onclick="closeMenu()" class="block text-lg font-semibold">Services</a>
-<a href="#faq" onclick="closeMenu()" class="block text-lg font-semibold">FAQ</a>
-<a href="#contact" onclick="closeMenu()" class="block text-lg font-semibold">Contact</a>
-<button onclick="closeMenu();focusCertificate()" class="w-full bg-green-600 text-white py-4 rounded-xl font-bold">Certificate Verification</button>
-</div>
-</div>
-</div>
-
-<section id="home" class="max-w-6xl mx-auto">
-<div class="hero">
-<div class="hero-content px-6 sm:px-12 py-20 sm:py-24">
-<p class="uppercase tracking-[5px] text-blue-200 font-semibold mb-4">JITI INSTITUTE</p>
-<div class="w-20 h-1 bg-yellow-400 mb-5"></div>
-<h2 class="text-5xl sm:text-7xl font-black text-white leading-tight">
-Welcome to<br><span class="yellow">JITI Institute</span><br>Jamshedpur
-</h2>
-<p class="mt-6 text-base sm:text-xl text-gray-100 max-w-2xl leading-relaxed">
-Empowering Students with Industry-Focused Technical, Engineering &amp; Safety Training — Building Skilled, Job-Ready Professionals with Strong National &amp; International Placement Support.
-</p>
-<div class="flex flex-wrap gap-4 mt-8">
-<a href="#profile" class="primary-btn bg-red-600 text-white font-bold px-8 py-4 rounded-xl">Read More →</a>
-<button onclick="focusCertificate()" class="primary-btn bg-white text-blue-900 font-bold px-7 py-4 rounded-xl">Verify Certificate</button>
-</div>
-</div>
-</div>
-</section>
-
-<section class="feature-strip text-white">
-<div class="max-w-6xl mx-auto grid sm:grid-cols-3">
-<div class="px-6 py-5"><b>⚙ Technical Training</b><p class="text-sm text-blue-100">Practical Skill Development</p></div>
-<div class="px-6 py-5"><b>⛑ Safety Training</b><p class="text-sm text-blue-100">Industry Safety Programs</p></div>
-<div class="px-6 py-5"><b>👥 Placement Support</b><p class="text-sm text-blue-100">Career &amp; Job Assistance</p></div>
-</div>
-</section>
-
+<div class="flex-1 min-w-0"><h1 class="text-xl sm:text-3xl font-extrabold text-blue-950">JITI INSTITUTE</h1><p class="text-blue-700 text-[9px] sm:text-sm font-medium">JITI INSTITUTE OF TECHNICAL (OPC) PRIVATE LIMITED</p><p class="text-[8px] sm:text-[10px] text-gray-500">झारखंड सरकार द्वारा मान्यता प्राप्त, An ISO 9001:2015 Certified Institute</p></div>
+<nav class="hidden lg:flex items-center gap-6"><a href="#home">Home</a><a href="#profile">Profile</a><a href="#courses">Courses</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<button onclick="toggleMenu()" class="bg-blue-900 text-white w-12 h-12 rounded-xl text-xl"><i class="fas fa-bars"></i></button></div></header>
+<div id="sidebar" class="sidebar fixed top-0 right-0 h-full w-80 max-w-[90vw] bg-white shadow-2xl z-50 overflow-y-auto"><div class="p-6"><button onclick="closeMenu()" class="float-right text-3xl text-gray-500"><i class="fas fa-times"></i></button><div class="clear-both pt-10 space-y-5">
+<a href="#home" onclick="closeMenu()" class="block text-lg font-semibold">Home</a><a href="#profile" onclick="closeMenu()" class="block text-lg font-semibold">Institute Profile</a><a href="#courses" onclick="closeMenu()" class="block text-lg font-semibold">Courses</a><a href="#services" onclick="closeMenu()" class="block text-lg font-semibold">Services</a><a href="#faq" onclick="closeMenu()" class="block text-lg font-semibold">FAQ</a><a href="#contact" onclick="closeMenu()" class="block text-lg font-semibold">Contact</a><button onclick="closeMenu();focusCertificate()" class="w-full bg-green-600 text-white py-4 rounded-xl font-bold">Certificate Verification</button></div></div></div>
+<section id="home" class="max-w-6xl mx-auto"><div class="hero"><div class="hero-content px-6 sm:px-12 py-20 sm:py-24"><p class="uppercase tracking-[5px] text-blue-200 font-semibold mb-4">JITI INSTITUTE</p><div class="w-20 h-1 bg-yellow-400 mb-5"></div><h2 class="text-5xl sm:text-7xl font-black text-white leading-tight">Welcome to<br><span class="yellow">JITI Institute</span><br>Jamshedpur</h2><p class="mt-6 text-base sm:text-xl text-gray-100 max-w-2xl leading-relaxed">Empowering Students with Industry-Focused Technical, Engineering &amp; Safety Training — Building Skilled, Job-Ready Professionals with Strong National &amp; International Placement Support.</p><div class="flex flex-wrap gap-4 mt-8"><a href="#profile" class="primary-btn bg-red-600 text-white font-bold px-8 py-4 rounded-xl">Read More →</a><button onclick="focusCertificate()" class="primary-btn bg-white text-blue-900 font-bold px-7 py-4 rounded-xl">Verify Certificate</button></div></div></div></section>
+<section class="feature-strip text-white"><div class="max-w-6xl mx-auto grid sm:grid-cols-3"><div class="px-6 py-5"><b>⚙ Technical Training</b><p class="text-sm text-blue-100">Practical Skill Development</p></div><div class="px-6 py-5"><b>⛑ Safety Training</b><p class="text-sm text-blue-100">Industry Safety Programs</p></div><div class="px-6 py-5"><b>👥 Placement Support</b><p class="text-sm text-blue-100">Career & Job Assistance</p></div></div></section>
 <main class="max-w-6xl mx-auto px-4 py-8">
-
-<section id="certificate" class="bg-white rounded-3xl shadow-xl overflow-hidden mb-10">
-<div class="bg-gradient-to-r from-blue-950 via-blue-700 to-blue-500 text-white px-6 sm:px-10 py-8">
-<h2 class="text-2xl sm:text-3xl font-bold">Certificate Verification</h2>
-<p class="text-blue-100 mt-1">Enter your Certificate Number to verify your certificate</p>
-</div>
-<div class="p-6 sm:p-10">
-<label for="slInput" class="block font-semibold text-gray-700 mb-2">Certificate Number</label>
-<input id="slInput" type="text" placeholder="Example: 15753" autocomplete="off" class="w-full px-5 py-4 text-lg border border-gray-300 rounded-xl">
-<button id="searchButton" onclick="searchCertificate()" class="w-full mt-6 bg-blue-700 hover:bg-blue-800 text-white py-4 rounded-xl font-bold text-lg">Search Now</button>
-</div>
-</section>
-
+<section id="certificate" class="bg-white rounded-3xl shadow-xl overflow-hidden mb-10"><div class="bg-gradient-to-r from-blue-950 via-blue-700 to-blue-500 text-white px-6 sm:px-10 py-8"><h2 class="text-2xl sm:text-3xl font-bold">Certificate Verification</h2><p class="text-blue-100 mt-1">Enter your Certificate Number to verify your certificate</p></div><div class="p-6 sm:p-10"><label for="slInput" class="block font-semibold text-gray-700 mb-2">Certificate Number</label><input id="slInput" type="text" placeholder="Example: 15753" autocomplete="off" class="w-full px-5 py-4 text-lg border border-gray-300 rounded-xl"><button id="searchButton" onclick="searchCertificate()" class="w-full mt-6 bg-blue-700 hover:bg-blue-800 text-white py-4 rounded-xl font-bold text-lg">Search Now</button></div></section>
 <div id="result" class="hidden mb-10" aria-live="polite"></div>
-
-<section id="profile" class="grid lg:grid-cols-2 gap-8 items-stretch mb-10">
-<div class="bg-white rounded-3xl shadow-lg p-6 sm:p-8">
-<span class="text-blue-700 font-bold uppercase tracking-widest text-sm">About JITI</span>
-<h2 class="text-3xl sm:text-4xl font-black text-blue-950 mt-2 mb-5">Technical Education.<br><span class="text-blue-600">Practical Skills.</span></h2>
-<p class="text-gray-600 leading-7">JITI Institute Jamshedpur provides technical, engineering and safety-focused training designed to develop practical, industry-oriented skills.</p>
-<p class="text-gray-600 leading-7 mt-4">हमारा उद्देश्य students को practical training, technical knowledge, safety awareness और job-ready skills प्रदान करना है।</p>
-<div class="grid grid-cols-2 gap-4 mt-7">
-<div class="bg-blue-50 p-5 rounded-2xl"><h3 class="font-bold text-2xl text-blue-950">Skilled</h3><p class="text-sm text-gray-500">Training Focus</p></div>
-<div class="bg-blue-50 p-5 rounded-2xl"><h3 class="font-bold text-2xl text-blue-950">Industry</h3><p class="text-sm text-gray-500">Oriented Training</p></div>
-</div>
-</div>
-<div class="technician-image rounded-3xl shadow-xl flex items-end overflow-hidden">
-<div class="w-full p-6 sm:p-8 bg-gradient-to-t from-black/90 to-transparent">
-<span class="text-yellow-400 font-bold">PRACTICAL TRAINING</span>
-<h3 class="text-white text-3xl font-black mt-2">Learn. Practice. Build Your Career.</h3>
-<p class="text-gray-200 mt-2">Hands-on technical training for the next generation of skilled professionals.</p>
-</div>
-</div>
-</section>
-
-<section id="courses" class="mb-10">
-<div class="text-center mb-8">
-<span class="text-blue-700 font-bold uppercase tracking-widest">Our Programs</span>
-<h2 class="text-3xl sm:text-4xl font-black text-blue-950 mt-2">Technical Training Courses</h2>
-<p class="text-gray-500 mt-3">Practical and industry-focused skill development</p>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<section id="profile" class="grid lg:grid-cols-2 gap-8 items-stretch mb-10"><div class="bg-white rounded-3xl shadow-lg p-6 sm:p-8"><span class="text-blue-700 font-bold uppercase tracking-widest text-sm">About JITI</span><h2 class="text-3xl sm:text-4xl font-black text-blue-950 mt-2 mb-5">Technical Education.<br><span class="text-blue-600">Practical Skills.</span></h2><p class="text-gray-600 leading-7">JITI Institute Jamshedpur provides technical, engineering and safety-focused training designed to develop practical, industry-oriented skills.</p><p class="text-gray-600 leading-7 mt-4">हमारा उद्देश्य students को practical training, technical knowledge, safety awareness और job-ready skills प्रदान करना है।</p><div class="grid grid-cols-2 gap-4 mt-7"><div class="bg-blue-50 p-5 rounded-2xl"><h3 class="font-bold text-2xl text-blue-950">Skilled</h3><p class="text-sm text-gray-500">Training Focus</p></div><div class="bg-blue-50 p-5 rounded-2xl"><h3 class="font-bold text-2xl text-blue-950">Industry</h3><p class="text-sm text-gray-500">Oriented Training</p></div></div></div><div class="technician-image rounded-3xl shadow-xl flex items-end overflow-hidden"><div class="w-full p-6 sm:p-8 bg-gradient-to-t from-black/90 to-transparent"><span class="text-yellow-400 font-bold">PRACTICAL TRAINING</span><h3 class="text-white text-3xl font-black mt-2">Learn. Practice. Build Your Career.</h3><p class="text-gray-200 mt-2">Hands-on technical training for the next generation of skilled professionals.</p></div></div></section>
+<section id="courses" class="mb-10"><div class="text-center mb-8"><span class="text-blue-700 font-bold uppercase tracking-widest">Our Programs</span><h2 class="text-3xl sm:text-4xl font-black text-blue-950 mt-2">Technical Training Courses</h2><p class="text-gray-500 mt-3">Practical and industry-focused skill development</p></div><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
 <div class="course-card bg-white rounded-3xl p-6 shadow-md border border-blue-100"><div class="icon-box bg-blue-100 text-blue-700"><i class="fas fa-snowflake text-3xl"></i></div><h3 class="font-bold text-xl text-blue-950 mt-5">Air Conditioning &amp; Refrigeration</h3><p class="text-gray-600 text-sm mt-3">Practical training in AC, refrigeration, installation, servicing and maintenance.</p></div>
 <div class="course-card bg-white rounded-3xl p-6 shadow-md border border-green-100"><div class="icon-box bg-green-100 text-green-700"><i class="fas fa-helmet-safety text-3xl"></i></div><h3 class="font-bold text-xl text-blue-950 mt-5">Industrial Safety Training</h3><p class="text-gray-600 text-sm mt-3">Workplace safety awareness, industrial safety practices and risk prevention.</p></div>
 <div class="course-card bg-white rounded-3xl p-6 shadow-md border border-orange-100"><div class="icon-box bg-orange-100 text-orange-600"><i class="fas fa-fire-burner text-3xl"></i></div><h3 class="font-bold text-xl text-blue-950 mt-5">Welding &amp; Fabrication</h3><p class="text-gray-600 text-sm mt-3">Hands-on welding, fabrication and workshop skill development.</p></div>
 <div class="course-card bg-white rounded-3xl p-6 shadow-md border border-purple-100"><div class="icon-box bg-purple-100 text-purple-700"><i class="fas fa-bolt text-3xl"></i></div><h3 class="font-bold text-xl text-blue-950 mt-5">Electrical Training</h3><p class="text-gray-600 text-sm mt-3">Electrical fundamentals, wiring, maintenance and practical workshop training.</p></div>
 <div class="course-card bg-white rounded-3xl p-6 shadow-md border border-red-100"><div class="icon-box bg-red-100 text-red-600"><i class="fas fa-gears text-3xl"></i></div><h3 class="font-bold text-xl text-blue-950 mt-5">Mechanical Skills</h3><p class="text-gray-600 text-sm mt-3">Mechanical tools, machines, maintenance and practical engineering skills.</p></div>
-<div class="course-card bg-white rounded-3xl p-6 shadow-md border border-yellow-100"><div class="icon-box bg-yellow-100 text-yellow-700"><i class="fas fa-user-tie text-3xl"></i></div><h3 class="font-bold text-xl text-blue-950 mt-5">Career &amp; Placement Support</h3><p class="text-gray-600 text-sm mt-3">Job-readiness guidance and placement support for trained candidates.</p></div>
-</div>
-</section>
-
-<section class="technical-banner rounded-3xl shadow-2xl text-white mb-10 p-8 sm:p-10">
-<span class="text-yellow-400 font-bold">JITI PRACTICAL TRAINING</span>
-<h2 class="text-3xl sm:text-4xl font-black mt-2">Technical Training</h2>
-<p class="text-blue-100 leading-7 mt-5">Practical workshop training with focus on technical knowledge, safety awareness and job-ready skills.</p>
-<a href="#courses" class="inline-flex mt-6 bg-yellow-400 text-blue-950 font-bold px-6 py-3 rounded-xl">Explore Courses →</a>
-</section>
-
-<section id="services" class="mb-10">
-<div class="text-center mb-8">
-<span class="text-blue-700 font-bold uppercase tracking-widest">Why JITI</span>
-<h2 class="text-3xl sm:text-4xl font-black text-blue-950 mt-2">Our Training Approach</h2>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-<div class="bg-white rounded-2xl p-6 shadow-md text-center"><i class="fas fa-industry text-blue-700 text-4xl"></i><h3 class="font-bold mt-4">Industry Focus</h3><p class="text-gray-500 text-sm mt-2">Training designed around practical industry skills.</p></div>
-<div class="bg-white rounded-2xl p-6 shadow-md text-center"><i class="fas fa-person-chalkboard text-green-600 text-4xl"></i><h3 class="font-bold mt-4">Practical Learning</h3><p class="text-gray-500 text-sm mt-2">Hands-on learning and workshop-based practice.</p></div>
-<div class="bg-white rounded-2xl p-6 shadow-md text-center"><i class="fas fa-shield-halved text-orange-600 text-4xl"></i><h3 class="font-bold mt-4">Safety First</h3><p class="text-gray-500 text-sm mt-2">Safety awareness is integrated into training.</p></div>
-<div class="bg-white rounded-2xl p-6 shadow-md text-center"><i class="fas fa-briefcase text-purple-600 text-4xl"></i><h3 class="font-bold mt-4">Career Support</h3><p class="text-gray-500 text-sm mt-2">Guidance for job readiness and career development.</p></div>
-</div>
-</section>
-
-<section id="faq" class="bg-white rounded-3xl shadow-lg p-6 sm:p-10 mb-10">
-<div class="text-center mb-8">
-<span class="text-blue-700 font-bold uppercase">Help Center</span>
-<h2 class="text-3xl font-black text-blue-950 mt-2">Frequently Asked Questions</h2>
-</div>
-<div class="space-y-3">
-<details class="border rounded-xl p-5"><summary class="font-bold cursor-pointer">Certificate kaise verify karein?</summary><p class="text-gray-600 mt-3">Certificate Verification section mein Certificate Number enter karke Search Now dabayein.</p></details>
-<details class="border rounded-xl p-5"><summary class="font-bold cursor-pointer">Agar certificate nahi mile to?</summary><p class="text-gray-600 mt-3">Certificate Number ko dobara check karein.</p></details>
-<details class="border rounded-xl p-5"><summary class="font-bold cursor-pointer">JITI mein kis type ki training hoti hai?</summary><p class="text-gray-600 mt-3">Technical, engineering, safety aur practical skill-oriented training programs available hain.</p></details>
-</div>
-</section>
+<div class="course-card bg-white rounded-3xl p-6 shadow-md border border-yellow-100"><div class="icon-box bg-yellow-100 text-yellow-700"><i class="fas fa-user-tie text-3xl"></i></div><h3 class="font-bold text-xl text-blue-950 mt-5">Career &amp; Placement Support</h3><p class="text-gray-600 text-sm mt-3">Job-readiness guidance and placement support for trained candidates.</p></div></div></section>
+<section class="technical-banner rounded-3xl shadow-2xl text-white mb-10 p-8 sm:p-10"><span class="text-yellow-400 font-bold">JITI PRACTICAL TRAINING</span><h2 class="text-3xl sm:text-4xl font-black mt-2">Technical Training</h2><p class="text-blue-100 leading-7 mt-5">Practical workshop training with focus on technical knowledge, safety awareness and job-ready skills.</p><a href="#courses" class="inline-flex mt-6 bg-yellow-400 text-blue-950 font-bold px-6 py-3 rounded-xl">Explore Courses →</a></section>
+<section id="services" class="mb-10"><div class="text-center mb-8"><span class="text-blue-700 font-bold uppercase tracking-widest">Why JITI</span><h2 class="text-3xl sm:text-4xl font-black text-blue-950 mt-2">Our Training Approach</h2></div><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"><div class="bg-white rounded-2xl p-6 shadow-md text-center"><i class="fas fa-industry text-blue-700 text-4xl"></i><h3 class="font-bold mt-4">Industry Focus</h3><p class="text-gray-500 text-sm mt-2">Training designed around practical industry skills.</p></div><div class="bg-white rounded-2xl p-6 shadow-md text-center"><i class="fas fa-person-chalkboard text-green-600 text-4xl"></i><h3 class="font-bold mt-4">Practical Learning</h3><p class="text-gray-500 text-sm mt-2">Hands-on learning and workshop-based practice.</p></div><div class="bg-white rounded-2xl p-6 shadow-md text-center"><i class="fas fa-shield-halved text-orange-600 text-4xl"></i><h3 class="font-bold mt-4">Safety First</h3><p class="text-gray-500 text-sm mt-2">Safety awareness is integrated into training.</p></div><div class="bg-white rounded-2xl p-6 shadow-md text-center"><i class="fas fa-briefcase text-purple-600 text-4xl"></i><h3 class="font-bold mt-4">Career Support</h3><p class="text-gray-500 text-sm mt-2">Guidance for job readiness and career development.</p></div></div></section>
+<section id="faq" class="bg-white rounded-3xl shadow-lg p-6 sm:p-10 mb-10"><div class="text-center mb-8"><span class="text-blue-700 font-bold uppercase">Help Center</span><h2 class="text-3xl font-black text-blue-950 mt-2">Frequently Asked Questions</h2></div><div class="space-y-3"><details class="border rounded-xl p-5"><summary class="font-bold cursor-pointer">Certificate kaise verify karein?</summary><p class="text-gray-600 mt-3">Certificate Verification section mein Certificate Number enter karke Search Now dabayein.</p></details><details class="border rounded-xl p-5"><summary class="font-bold cursor-pointer">Agar certificate nahi mile to?</summary><p class="text-gray-600 mt-3">Certificate Number ko dobara check karein.</p></details><details class="border rounded-xl p-5"><summary class="font-bold cursor-pointer">JITI mein kis type ki training hoti hai?</summary><p class="text-gray-600 mt-3">Technical, engineering, safety aur practical skill-oriented training programs available hain.</p></details></div></section>
 </main>
+<footer id="contact" class="text-white"><div class="max-w-6xl mx-auto px-4 py-12"><div class="grid md:grid-cols-3 gap-10"><div><h3 class="text-xl font-bold mb-5">JITI Institute</h3><p class="text-gray-300 text-sm leading-6">Ajwa Trade Center 3rd Floor Shop<br>No 309 Road No 16 Jawaharnagar<br>Mango Jsr 83102 Jharkhand</p></div><div><h3 class="text-xl font-bold mb-5">Contact Us</h3><a href="tel:9334788032" class="block text-gray-300 mb-4">Call Us: 9334788032</a><a href="mailto:instittute_jiti@yahoo.com" class="text-gray-300">instittute_jiti@yahoo.com</a></div><div><h3 class="text-xl font-bold mb-5">Connect With Us</h3><div class="flex gap-3"><a href="https://www.facebook.com" class="text-xl">Facebook</a><a href="https://www.instagram.com" class="text-xl">Instagram</a><a href="https://www.youtube.com" class="text-xl">YouTube</a></div></div></div><div class="border-t border-white/10 mt-10 pt-8"><button onclick="adminLogin()" class="w-full bg-orange-500 hover:bg-orange-600 py-4 rounded-xl text-lg font-bold"><i class="fas fa-user-shield mr-2"></i>Admin Login →</button></div><div class="text-center text-gray-400 text-sm mt-8">© 2026 JITI Institute. All Rights Reserved.<br>Empowering Skills • Building Futures</div></div></footer>
 
-<footer id="contact" class="text-white">
-<div class="max-w-6xl mx-auto px-4 py-12">
-<div class="grid md:grid-cols-3 gap-10">
-<div><h3 class="text-xl font-bold mb-5">JITI Institute</h3><p class="text-gray-300 text-sm leading-6">Ajwa Trade Center 3rd Floor Shop<br>No 309 Road No 16 Jawaharnagar<br>Mango Jsr 83102 Jharkhand</p></div>
-<div><h3 class="text-xl font-bold mb-5">Contact Us</h3><a href="tel:9334788032" class="block text-gray-300 mb-4">Call Us: 9334788032</a><a href="mailto:instittute_jiti@yahoo.com" class="text-gray-300">instittute_jiti@yahoo.com</a></div>
-<div><h3 class="text-xl font-bold mb-5">Connect With Us</h3><div class="flex gap-3"><a href="https://www.facebook.com" class="text-xl">Facebook</a><a href="https://www.instagram.com" class="text-xl">Instagram</a><a href="https://www.youtube.com" class="text-xl">YouTube</a></div></div>
-</div>
-<div class="border-t border-white/10 mt-10 pt-8">
-<button onclick="adminLogin()" class="w-full bg-orange-500 hover:bg-orange-600 py-4 rounded-xl text-lg font-bold"><i class="fas fa-user-shield mr-2"></i>Admin Login →</button>
-</div>
-<div class="text-center text-gray-400 text-sm mt-8">© 2026 JITI Institute. All Rights Reserved.<br>Empowering Skills • Building Futures</div>
-</div>
-</footer>
-
-<div id="adminOverlay" class="admin-overlay" role="dialog" aria-modal="true" aria-label="JITI Admin Panel">
-<div class="admin-shell">
-<div class="admin-top flex flex-wrap items-center justify-between gap-3">
-<div class="flex items-center gap-3">
-<div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center"><i class="fas fa-user-shield text-yellow-300 text-xl"></i></div>
-<div><h2 class="text-xl sm:text-2xl font-black">JITI Admin Panel</h2><p class="text-blue-100 text-xs sm:text-sm">Student Certificate Management</p></div>
-</div>
-<div class="flex gap-2">
-<button id="adminLogoutBtn" onclick="adminLogout()" class="admin-btn bg-white/15 text-white hidden">Logout</button>
-<button onclick="closeAdminPanel()" class="admin-btn bg-white text-blue-950">Close ✕</button>
-</div>
-</div>
-
-<div class="p-4 sm:p-7">
-<div id="adminMessage" class="admin-message" role="status"></div>
-
-<section id="adminLoginView" class="max-w-md mx-auto py-8">
-<div class="admin-card">
-<div class="text-center mb-6">
-<div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mx-auto text-2xl"><i class="fas fa-lock"></i></div>
-<h3 class="text-2xl font-black text-blue-950 mt-4">Admin Login</h3>
-<p class="text-gray-500 text-sm mt-1">Authorized institute administrator only</p>
-</div>
-<form id="adminLoginForm" class="space-y-4">
-<div><label for="adminEmail" class="block text-sm font-bold text-gray-700 mb-1">Admin Email</label><input id="adminEmail" class="admin-input" type="email" autocomplete="username" required placeholder="Enter admin email"></div>
-<div><label for="adminPassword" class="block text-sm font-bold text-gray-700 mb-1">Password</label><input id="adminPassword" class="admin-input" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
-<button id="adminLoginSubmit" class="admin-btn w-full bg-blue-700 text-white py-3" type="submit">Login Securely</button>
-</form>
-<p class="text-xs text-gray-500 mt-4 text-center">Password Supabase Auth ko directly bheja jata hai; page mein save nahi hota.</p>
-</div>
-</section>
-
-<section id="adminDashboardView" class="hidden">
-<div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-<div><h3 class="text-2xl font-black text-blue-950">Dashboard</h3><p id="adminSignedInAs" class="text-sm text-gray-500 mt-1"></p></div>
-<button onclick="loadAdminStudents()" class="admin-btn bg-white border text-blue-800">↻ Refresh</button>
-</div>
-
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-<div class="admin-card"><p class="text-sm text-gray-500">Total Students</p><p id="totalStudents" class="text-3xl font-black text-blue-800 mt-1">0</p></div>
-<div class="admin-card"><p class="text-sm text-gray-500">Verified</p><p id="verifiedStudents" class="text-3xl font-black text-green-600 mt-1">0</p></div>
-<div class="admin-card"><p class="text-sm text-gray-500">Not Verified</p><p id="unverifiedStudents" class="text-3xl font-black text-red-600 mt-1">0</p></div>
-</div>
-
-<div class="grid lg:grid-cols-5 gap-5">
-<div class="admin-card lg:col-span-2">
-<div class="flex items-center justify-between gap-2 mb-4">
-<h4 id="studentFormTitle" class="font-black text-lg text-blue-950">Add New Student</h4>
-<button type="button" onclick="resetStudentForm()" class="text-sm text-blue-700 font-bold">Clear</button>
-</div>
-
-<form id="studentForm" class="space-y-3">
-<input type="hidden" id="studentId">
+<div id="adminOverlay" class="admin-overlay" role="dialog" aria-modal="true" aria-label="JITI Admin Panel"><div class="admin-shell">
+<div class="admin-top flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center"><i class="fas fa-user-shield text-yellow-300 text-xl"></i></div><div><h2 class="text-xl sm:text-2xl font-black">JITI Admin Panel</h2><p class="text-blue-100 text-xs sm:text-sm">Student Certificate Management</p></div></div><div class="flex gap-2"><button id="adminLogoutBtn" onclick="adminLogout()" class="admin-btn bg-white/15 text-white hidden">Logout</button><button onclick="closeAdminPanel()" class="admin-btn bg-white text-blue-950">Close ✕</button></div></div>
+<div class="p-4 sm:p-7"><div id="adminMessage" class="admin-message" role="status"></div>
+<section id="adminLoginView" class="max-w-md mx-auto py-8"><div class="admin-card"><div class="text-center mb-6"><div class="w-16 h-16 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mx-auto text-2xl"><i class="fas fa-lock"></i></div><h3 class="text-2xl font-black text-blue-950 mt-4">Admin Login</h3><p class="text-gray-500 text-sm mt-1">Authorized institute administrator only</p></div><form id="adminLoginForm" class="space-y-4"><div><label for="adminEmail" class="block text-sm font-bold text-gray-700 mb-1">Admin Email</label><input id="adminEmail" class="admin-input" type="email" autocomplete="username" required placeholder="Enter admin email"></div><div><label for="adminPassword" class="block text-sm font-bold text-gray-700 mb-1">Password</label><input id="adminPassword" class="admin-input" type="password" autocomplete="current-password" required placeholder="Enter password"></div><button id="adminLoginSubmit" class="admin-btn w-full bg-blue-700 text-white py-3" type="submit">Login Securely</button></form><p class="text-xs text-gray-500 mt-4 text-center">Password Supabase Auth ko directly bheja jata hai; page mein save nahi hota.</p></div></section>
+<section id="adminDashboardView" class="hidden"><div class="flex flex-wrap items-center justify-between gap-3 mb-5"><div><h3 class="text-2xl font-black text-blue-950">Dashboard</h3><p id="adminSignedInAs" class="text-sm text-gray-500 mt-1"></p></div><button onclick="loadAdminStudents()" class="admin-btn bg-white border text-blue-800">↻ Refresh</button></div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5"><div class="admin-card"><p class="text-sm text-gray-500">Total Students</p><p id="totalStudents" class="text-3xl font-black text-blue-800 mt-1">0</p></div><div class="admin-card"><p class="text-sm text-gray-500">Verified</p><p id="verifiedStudents" class="text-3xl font-black text-green-600 mt-1">0</p></div><div class="admin-card"><p class="text-sm text-gray-500">Not Verified</p><p id="unverifiedStudents" class="text-3xl font-black text-red-600 mt-1">0</p></div></div>
+<div class="grid lg:grid-cols-5 gap-5"><div class="admin-card lg:col-span-2"><div class="flex items-center justify-between gap-2 mb-4"><h4 id="studentFormTitle" class="font-black text-lg text-blue-950">Add New Student</h4><button type="button" onclick="resetStudentForm()" class="text-sm text-blue-700 font-bold">Clear</button></div>
+<form id="studentForm" class="space-y-3"><input type="hidden" id="studentId">
 <div><label class="block text-xs font-bold text-gray-600 mb-1" for="fCertificate">Certificate Number *</label><input id="fCertificate" class="admin-input" required maxlength="80" placeholder="e.g. 15755"></div>
 <div><label class="block text-xs font-bold text-gray-600 mb-1" for="fName">Student Name *</label><input id="fName" class="admin-input" required maxlength="160" placeholder="Student full name"></div>
 <div><label class="block text-xs font-bold text-gray-600 mb-1" for="fFather">Father Name</label><input id="fFather" class="admin-input" maxlength="160"></div>
 <div><label class="block text-xs font-bold text-gray-600 mb-1" for="fRegistration">Registration Number</label><input id="fRegistration" class="admin-input" maxlength="100"></div>
-<div class="grid grid-cols-2 gap-3">
-<div><label class="block text-xs font-bold text-gray-600 mb-1" for="fCourse">Course</label><input id="fCourse" class="admin-input" maxlength="120"></div>
-<div><label class="block text-xs font-bold text-gray-600 mb-1" for="fDuration">Duration</label><input id="fDuration" class="admin-input" maxlength="80" placeholder="2 Years"></div>
-</div>
-<div class="grid grid-cols-2 gap-3">
-<div><label class="block text-xs font-bold text-gray-600 mb-1" for="fIssueDate">Issue Date</label><input id="fIssueDate" class="admin-input" type="date"></div>
-<div><label class="block text-xs font-bold text-gray-600 mb-1" for="fGrade">Grade</label><input id="fGrade" class="admin-input" maxlength="30"></div>
-</div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-gray-600 mb-1" for="fCourse">Course</label><input id="fCourse" class="admin-input" maxlength="120"></div><div><label class="block text-xs font-bold text-gray-600 mb-1" for="fDuration">Duration</label><input id="fDuration" class="admin-input" maxlength="80" placeholder="2 Years"></div></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-bold text-gray-600 mb-1" for="fIssueDate">Issue Date</label><input id="fIssueDate" class="admin-input" type="date"></div><div><label class="block text-xs font-bold text-gray-600 mb-1" for="fGrade">Grade</label><input id="fGrade" class="admin-input" maxlength="30"></div></div>
 <div><label class="block text-xs font-bold text-gray-600 mb-1" for="fStatus">Verification Status</label><select id="fStatus" class="admin-input"><option value="Verified">Verified</option><option value="Not Verified">Not Verified</option></select></div>
-<div><label class="block text-xs font-bold text-gray-600 mb-1" for="fPhoto">Student Photo (JPG/PNG/WebP, max 5 MB)</label><input id="fPhoto" class="admin-input" type="file" accept="image/jpeg,image/png,image/webp"></div>
-<div id="currentPhotoText" class="text-xs text-gray-500"></div>
-<div><label class="block text-xs font-bold text-gray-600 mb-1" for="fPdf">Certificate PDF (max 15 MB)</label><input id="fPdf" class="admin-input" type="file" accept="application/pdf"></div>
-<div id="currentPdfText" class="text-xs text-gray-500"></div>
-<button id="saveStudentBtn" type="submit" class="admin-btn w-full bg-blue-700 text-white py-3">Save Student Record</button>
-</form>
-<p class="text-xs text-gray-500 mt-3 leading-5">Photo aur PDF private Supabase Storage buckets mein save honge. Edit karte waqt nayi file na dene par purani file bani rahegi.</p>
-</div>
+<div><label class="block text-xs font-bold text-gray-600 mb-1" for="fPhoto">Student Photo (JPG/PNG/WebP, max 5 MB)</label><input id="fPhoto" class="admin-input" type="file" accept="image/jpeg,image/png,image/webp"></div><div id="currentPhotoText" class="text-xs text-gray-500"></div>
+<div><label class="block text-xs font-bold text-gray-600 mb-1" for="fPdf">Certificate PDF (max 15 MB)</label><input id="fPdf" class="admin-input" type="file" accept="application/pdf"></div><div id="currentPdfText" class="text-xs text-gray-500"></div>
+<button id="saveStudentBtn" type="submit" class="admin-btn w-full bg-blue-700 text-white py-3">Save Student Record</button></form><p class="text-xs text-gray-500 mt-3 leading-5">Photo aur PDF private Supabase Storage buckets mein save honge. Edit karte waqt nayi file na dene par purani file bani rahegi.</p></div>
+<div class="admin-card lg:col-span-3 min-w-0"><div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h4 class="font-black text-lg text-blue-950">Student Records</h4><p class="text-xs text-gray-500">Search, edit or delete records</p></div><input id="studentSearch" class="admin-input sm:max-w-xs" placeholder="Search student / certificate"></div><div class="overflow-x-auto"><table class="admin-table w-full"><thead><tr><th>Certificate No.</th><th>Student</th><th>Course</th><th>Status</th><th>Files</th><th>Actions</th></tr></thead><tbody id="studentsTableBody"><tr><td colspan="6" class="text-center text-gray-500 py-8">Login karke records load karein.</td></tr></tbody></table></div><p id="studentCountLabel" class="text-xs text-gray-500 mt-3"></p></div></div></section>
+</div></div></div>
 
-<div class="admin-card lg:col-span-3 min-w-0">
-<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-<div><h4 class="font-black text-lg text-blue-950">Student Records</h4><p class="text-xs text-gray-500">Search, edit or delete records</p></div>
-<input id="studentSearch" class="admin-input sm:max-w-xs" placeholder="Search student / certificate">
-</div>
-<div class="overflow-x-auto">
-<table class="admin-table w-full">
-<thead><tr><th>Certificate No.</th><th>Student</th><th>Course</th><th>Status</th><th>Files</th><th>Actions</th></tr></thead>
-<tbody id="studentsTableBody"><tr><td colspan="6" class="text-center text-gray-500 py-8">Login karke records load karein.</td></tr></tbody>
-</table>
-</div>
-<p id="studentCountLabel" class="text-xs text-gray-500 mt-3"></p>
-</div>
-</div>
-</section>
-</div>
-</div>
-</div>
 <script>
-/* =====================================
-   JITI INSTITUTE - WEBSITE JAVASCRIPT
-===================================== */
-
-/* SUPABASE CONNECTION */
-const SUPABASE_URL = "https://giljtyinzafdkyppavmz.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u-R3zNM8kbKUa7CZvK_iEw_fOUIK3Ud";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
-
-const PHOTO_BUCKET = "student-photos";
-const PDF_BUCKET = "student-certificates";
-
-let adminStudents = [];
-let editingStudent = null;
-
-
-/* COMMON FUNCTIONS */
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-    });
-}
-
-function formatDate(value) {
-    if (!value) return "—";
-
-    const date = new Date(value);
-    if (isNaN(date.getTime())) return value;
-
-    return date.toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-    });
-}
-
-function showMessage(message, type = "error") {
-    const box = document.getElementById("adminMessage");
-    if (!box) return;
-
-    box.textContent = message;
-    box.style.display = "block";
-    box.style.color = type === "success" ? "#15803d" : "#dc2626";
-
-    setTimeout(() => {
-        box.style.display = "none";
-    }, 5000);
-}
-
-
-/* MOBILE MENU */
-function toggleMenu() {
-    document.getElementById("sidebar")?.classList.toggle("active");
-}
-
-function closeMenu() {
-    document.getElementById("sidebar")?.classList.remove("active");
-}
-
-function focusCertificate() {
-    closeMenu();
-
-    document.getElementById("slInput")?.focus();
-
-    document.getElementById("verify")?.scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-
-/* CERTIFICATE VERIFICATION */
-async function searchCertificate() {
-    const input = document.getElementById("slInput");
-    const output = document.getElementById("result");
-    const button = document.getElementById("searchButton");
-
-    if (!input || !output) return;
-
-    const certificateNumber = input.value.trim();
-
-    if (!certificateNumber) {
-        output.innerHTML =
-            '<p class="text-red-600 font-bold">Please enter Certificate Number.</p>';
-        input.focus();
-        return;
-    }
-
-    output.innerHTML =
-        '<p class="text-blue-600 font-semibold">Checking certificate... Please wait.</p>';
-
-    if (button) {
-        button.disabled = true;
-        button.textContent = "Checking...";
-    }
-
-    try {
-        const { data: result, error } =
-            await supabaseClient.functions.invoke("hyper-function", {
-                body: {
-                    certificate_number: certificateNumber
-                }
-            });
-
-        if (error) throw error;
-
-        const data = result?.data;
-
-        if (!Array.isArray(data) || data.length === 0) {
-            output.innerHTML = `
-                <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
-                    <h3 class="text-xl font-bold text-red-600">
-                        Certificate Not Found
-                    </h3>
-                    <p class="mt-2 text-gray-600">
-                        No certificate found with this Certificate Number.
-                    </p>
-                </div>
-            `;
-            return;
-        }
-
-        const student = data[0];
-
-        const verified =
-            String(student.verification_status || "")
-            .trim()
-            .toLowerCase() === "verified";
-
-        let photoHTML = "";
-        let pdfHTML = "";
-
-        if (student.photo_path) {
-            const { data: photoData } =
-                await supabaseClient.storage
-                .from(PHOTO_BUCKET)
-                .createSignedUrl(student.photo_path, 300);
-
-            if (photoData?.signedUrl) {
-                photoHTML = `
-                    <div class="text-center mb-5">
-                        <img src="${escapeHTML(photoData.signedUrl)}"
-                             alt="Student Photo"
-                             class="w-32 h-36 object-cover rounded-xl mx-auto border shadow">
-                        <p class="text-sm text-gray-500 mt-2">Student Photograph</p>
-                    </div>
-                `;
-            }
-        }
-
-        if (student.pdf_path) {
-            const { data: pdfData } =
-                await supabaseClient.storage
-                .from(PDF_BUCKET)
-                .createSignedUrl(student.pdf_path, 300);
-
-            if (pdfData?.signedUrl) {
-                pdfHTML = `
-                    <div class="mt-6 text-center">
-                        <a href="${escapeHTML(pdfData.signedUrl)}"
-                           target="_blank"
-                           rel="noopener"
-                           class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl">
-                            Download Certificate PDF
-                        </a>
-                    </div>
-                `;
-            }
-        }
-
-        output.innerHTML = `
-            <div class="bg-white rounded-3xl shadow-xl p-6 sm:p-8 border-t-4
-                ${verified ? "border-green-500" : "border-red-500"}">
-
-                <h3 class="text-xl sm:text-2xl font-black mb-5
-                    ${verified ? "text-green-600" : "text-red-600"}">
-                    ${verified
-                        ? "Certificate Verified Successfully"
-                        : "Certificate Not Verified"}
-                </h3>
-
-                ${photoHTML}
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-                    <div>
-                        <p class="text-sm text-gray-500">Student Name</p>
-                        <p class="font-bold">${escapeHTML(student.student_name || "—")}</p>
-                    </div>
-
-                    <div>
-                        <p class="text-sm text-gray-500">Father Name</p>
-                        <p class="font-bold">${escapeHTML(student.father_name || "—")}</p>
-                    </div>
-
-                    <div>
-                        <p class="text-sm text-gray-500">Certificate Number</p>
-                        <p class="font-bold">${escapeHTML(student.certificate_number || "—")}</p>
-                    </div>
-
-                    <div>
-                        <p class="text-sm text-gray-500">Registration Number</p>
-                        <p class="font-bold">${escapeHTML(student.registration_number || "—")}</p>
-                    </div>
-
-                    <div>
-                        <p class="text-sm text-gray-500">Course</p>
-                        <p class="font-bold">${escapeHTML(student.course_Name || "—")}</p>
-                    </div>
-
-                    <div>
-                        <p class="text-sm text-gray-500">Duration</p>
-                        <p class="font-bold">${escapeHTML(student.course_duration || "—")}</p>
-                    </div>
-
-                    <div>
-                        <p class="text-sm text-gray-500">Issue Date</p>
-                        <p class="font-bold">${escapeHTML(formatDate(student.issue_date))}</p>
-                    </div>
-
-                    <div>
-                        <p class="text-sm text-gray-500">Grade</p>
-                        <p class="font-bold">${escapeHTML(student.grade || "—")}</p>
-                    </div>
-
-                    <div>
-                        <p class="text-sm text-gray-500">Verification Status</p>
-                        <p class="font-bold ${verified ? "text-green-600" : "text-red-600"}">
-                            ${verified ? "Verified" : "Not Verified"}
-                        </p>
-                    </div>
-
-                </div>
-
-                ${pdfHTML}
-            </div>
-        `;
-
-    } catch (error) {
-        console.error("Certificate verification error:", error);
-
-        output.innerHTML = `
-            <div class="bg-white rounded-2xl shadow-lg p-6">
-                <p class="text-red-600 font-bold">
-                    Unable to verify right now. Please try again.
-                </p>
-            </div>
-        `;
-    } finally {
-        if (button) {
-            button.disabled = false;
-            button.textContent = "Verify Certificate";
-        }
-    }
-}
-
-
-/* ADMIN PANEL */
-async function adminLogin() {
-    const overlay = document.getElementById("adminOverlay");
-    if (!overlay) return;
-
-    overlay.style.display = "flex";
-
-    const { data } = await supabaseClient.auth.getSession();
-
-    if (data?.session) {
-        showAdminDashboard(data.session);
-    } else {
-        document.getElementById("adminLoginView").style.display = "block";
-        document.getElementById("adminDashboardView").style.display = "none";
-    }
-}
-
-function closeAdminPanel() {
-    const overlay = document.getElementById("adminOverlay");
-    if (overlay) overlay.style.display = "none";
-}
-
-async function adminLogout() {
-    await supabaseClient.auth.signOut();
-
-    adminStudents = [];
-    editingStudent = null;
-
-    document.getElementById("adminDashboardView").style.display = "none";
-    document.getElementById("adminLoginView").style.display = "block";
-
-    const form = document.getElementById("adminLoginForm");
-    if (form) form.reset();
-
-    showMessage("You have been logged out successfully.", "success");
-}
-
-function showAdminDashboard(session) {
-    document.getElementById("adminLoginView").style.display = "none";
-    document.getElementById("adminDashboardView").style.display = "block";
-
-    const email = document.getElementById("adminSignedInAs");
-    if (email) email.textContent = session?.user?.email || "";
-
-    loadAdminStudents();
-}
-
-
-/* ADMIN LOGIN FORM */
-document.getElementById("adminLoginForm")?.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("adminEmail").value.trim();
-    const password = document.getElementById("adminPassword").value;
-    const button = document.getElementById("adminLoginSubmit");
-
-    button.disabled = true;
-    button.textContent = "Logging in...";
-
-    try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
-
-        if (error) throw error;
-
-        showAdminDashboard(data.session);
-        showMessage("Admin login successful.", "success");
-
-        document.getElementById("adminPassword").value = "";
-
-    } catch (error) {
-        console.error(error);
-        showMessage(error.message || "Login failed. Please check your details.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "Admin Login";
-    }
+const SUPABASE_URL="https://giljtyinzafdkyppavmz.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_u-R3zNM8kbKUa7CZvK_iEw_fOUIK3Ud";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+const PHOTO_BUCKET='student-photos',PDF_BUCKET='student-certificates';
+let adminStudents=[],editingStudent=null;
+function toggleMenu(){$('sidebar').classList.toggle('open')}function closeMenu(){$('sidebar').classList.remove('open')}
+function focusCertificate(){$('certificate').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('slInput').focus(),600)}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function formatIssueDate(v){if(!v)return'Not available';let p=String(v).split('-');if(p.length!==3)return escapeHTML(v);return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
+async function searchCertificate(){
+ const input=$('slInput').value.trim(),out=$('result'),btn=$('searchButton');if(!input){alert('Please enter Certificate Number.');return}
+ out.classList.remove('hidden');out.innerHTML='<div class="bg-white rounded-3xl shadow-xl p-8 text-center">Searching certificate...</div>';btn.disabled=true;
+ try{const {data:result,error}=await supabaseClient.functions.invoke('hyper-function',{
+  body:{certificate_number:input}
 });
+const data=result?.data;if(error)throw error;
+ if(!data){out.innerHTML='<div class="bg-white rounded-3xl shadow-xl p-8 text-center border-t-4 border-red-500"><h3 class="text-2xl font-black text-red-600">Certificate Not Found</h3><p class="text-gray-600 mt-2">Please check your Certificate Number.</p></div>'}
+ 
+else{
+ const c=data,ok=String(c.verification_status||'').trim().toLowerCase()==='verified';
+ out.innerHTML=`<div class="bg-white rounded-3xl shadow-xl p-6 sm:p-8 border-t-4 ${ok?'border-green-500':'border-red-500'}">
+ <h3 class="text-xl sm:text-2xl font-black ${ok?'text-green-700':'text-red-600'}">${ok?'Certificate Verified Successfully':'Certificate Not Verified'}</h3>
+ <p class="text-gray-500 mt-1">Certificate Number: <b>${escapeHTML(input)}</b></p>
 
+ ${c.photo_url?`<div class="mt-6 text-center"><img src="${c.photo_url}" alt="Student Photo" class="w-36 h-36 object-cover rounded-2xl mx-auto shadow-md border-4 border-white"><p class="text-gray-500 text-sm mt-2">Student Photograph</p></div>`:''}
 
-/* LOAD STUDENT RECORDS */
-async function loadAdminStudents() {
-    const table = document.getElementById("studentsTableBody");
+ <div class="grid sm:grid-cols-2 gap-5 mt-8">
+ ${[['Student Name',c.student_name],['Father Name',c.father_name],['Registration Number',c.registration_number],['Course',c.course_name],['Duration',c.course_duration],['Issue Date',formatIssueDate(c.issue_date)],['Grade',c.grade],['Verification Status',ok?'Verified':'Not Verified']].map(([k,v])=>`<div class="bg-gray-50 p-4 rounded-xl"><span class="text-gray-500 text-sm">${k}</span><p class="font-bold mt-1">${escapeHTML(v||'Not available')}</p></div>`).join('')}
+ </div>
 
-    if (table) {
-        table.innerHTML = `
-            <tr>
-                <td colspan="8" class="text-center p-5">Loading records...</td>
-            </tr>
-        `;
-    }
-
-    try {
-        const { data, error } = await supabaseClient
-            .from("students")
-            .select("*")
-            .order("id", { ascending: false });
-
-        if (error) throw error;
-
-        adminStudents = data || [];
-
-        updateAdminStatistics();
-        renderStudentsTable();
-
-    } catch (error) {
-        console.error(error);
-
-        if (table) {
-            table.innerHTML = `
-                <tr>
-                    <td colspan="8" class="text-center p-5 text-red-600">
-                        Unable to load student records.
-                    </td>
-                </tr>
-            `;
-        }
-
-        showMessage(error.message || "Unable to load student records.");
-    }
+ ${c.pdf_url?`<div class="mt-8 text-center"><a href="${c.pdf_url}" target="_blank" rel="noopener noreferrer" class="inline-block bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-3 rounded-xl shadow-lg">Download Original Certificate PDF</a></div>`:''}
+ </div>`;
 }
 
-function updateAdminStatistics() {
-    const total = adminStudents.length;
-
-    const verified = adminStudents.filter(student =>
-        String(student.verification_status || "").trim().toLowerCase() === "verified"
-    ).length;
-
-    const unverified = total - verified;
-
-    document.getElementById("totalStudents").textContent = total;
-    document.getElementById("verifiedStudents").textContent = verified;
-    document.getElementById("unverifiedStudents").textContent = unverified;
+ }catch(err){
+ console.error(err);
+ out.innerHTML=`<div class="bg-white rounded-3xl shadow-xl p-8 text-center border-t-4 border-red-500">
+ <h3 class="text-xl font-bold text-red-600">Unable to verify right now</h3>
+ <p class="text-red-600 mt-2">${escapeHTML(err.message||String(err))}</p>
+ </div>`;
+} finally{btn.disabled=false}out.scrollIntoView({behavior:'smooth',block:'center'})
 }
-
-
-/* STUDENT TABLE */
-function renderStudentsTable() {
-    const table = document.getElementById("studentsTableBody");
-    if (!table) return;
-
-    const search = (
-        document.getElementById("studentSearch")?.value || ""
-    ).trim().toLowerCase();
-
-    const filtered = adminStudents.filter(student => {
-        const text = [
-            student.certificate_number,
-            student.student_name,
-            student.father_name,
-            student.registration_number,
-            student.course_Name
-        ].join(" ").toLowerCase();
-
-        return text.includes(search);
-    });
-
-    document.getElementById("studentCountLabel").textContent =
-        "Showing " + filtered.length + " of " + adminStudents.length + " records";
-
-    if (filtered.length === 0) {
-        table.innerHTML = `
-            <tr>
-                <td colspan="8" class="text-center p-5 text-gray-500">
-                    No student records found.
-                </td>
-            </tr>
-        `;
-        return;
-    }
-
-    table.innerHTML = filtered.map(student => {
-        const verified =
-            String(student.verification_status || "").trim().toLowerCase() === "verified";
-
-        return `
-            <tr class="border-b hover:bg-gray-50">
-                <td class="p-3">${escapeHTML(student.certificate_number)}</td>
-                <td class="p-3">${escapeHTML(student.student_name)}</td>
-                <td class="p-3">${escapeHTML(student.course_Name || "—")}</td>
-                <td class="p-3">${escapeHTML(formatDate(student.issue_date))}</td>
-                <td class="p-3">
-                    <span class="${verified ? "text-green-600" : "text-red-600"} font-bold">
-                        ${verified ? "Verified" : "Not Verified"}
-                    </span>
-                </td>
-                <td class="p-3">
-                    <button type="button"
-                        onclick="editStudent('${escapeHTML(student.id)}')"
-                        class="bg-blue-600 text-white px-3 py-2 rounded-lg mr-1">
-                        Edit
-                    </button>
-
-                    <button type="button"
-                        onclick="deleteStudent('${escapeHTML(student.id)}')"
-                        class="bg-red-600 text-white px-3 py-2 rounded-lg">
-                        Delete
-                    </button>
-                </td>
-            </tr>
-        `;
-    }).join("");
-}
-
-document.getElementById("studentSearch")?.addEventListener("input", renderStudentsTable);
-
-
-/* RESET STUDENT FORM */
-function resetStudentForm() {
-    const form = document.getElementById("studentForm");
-    if (form) form.reset();
-
-    document.getElementById("studentId").value = "";
-
-    editingStudent = null;
-
-    document.getElementById("currentPhotoText").textContent = "";
-    document.getElementById("currentPdfText").textContent = "";
-
-    document.getElementById("saveStudentBtn").textContent = "Save Student Record";
-}
-
-
-/* EDIT STUDENT */
-function editStudent(id) {
-    const student = adminStudents.find(item => String(item.id) === String(id));
-    if (!student) return;
-
-    editingStudent = student;
-
-    document.getElementById("studentId").value = student.id;
-    document.getElementById("fCertificate").value = student.certificate_number || "";
-    document.getElementById("fName").value = student.student_name || "";
-    document.getElementById("fFather").value = student.father_name || "";
-    document.getElementById("fRegistration").value = student.registration_number || "";
-    document.getElementById("fCourse").value = student.course_Name || "";
-    document.getElementById("fDuration").value = student.course_duration || "";
-    document.getElementById("fIssueDate").value = student.issue_date || "";
-    document.getElementById("fGrade").value = student.grade || "";
-    document.getElementById("fStatus").value = student.verification_status || "verified";
-
-    document.getElementById("currentPhotoText").textContent =
-        student.photo_path ? "Existing photo is saved. Upload only to replace it." : "No photo uploaded.";
-
-    document.getElementById("currentPdfText").textContent =
-        student.pdf_path ? "Existing PDF is saved. Upload only to replace it." : "No PDF uploaded.";
-
-    document.getElementById("saveStudentBtn").textContent = "Update Student Record";
-
-    document.getElementById("studentForm").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
-
-
-/* UPLOAD PHOTO / PDF */
-async function uploadFile(file, bucket) {
-    if (!file) return null;
-
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const filePath = Date.now() + "-" + Math.random().toString(36).slice(2) + "-" + safeName;
-
-    const { data, error } = await supabaseClient.storage
-        .from(bucket)
-        .upload(filePath, file, {
-            cacheControl: "3600",
-            upsert: false
-        });
-
-    if (error) throw error;
-
-    return data.path;
-}
-
-
-/* SAVE / UPDATE STUDENT */
-document.getElementById("studentForm")?.addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const button = document.getElementById("saveStudentBtn");
-    button.disabled = true;
-    button.textContent = "Saving...";
-
-    try {
-        const certificateNumber =
-            document.getElementById("fCertificate").value.trim();
-
-        const studentName =
-            document.getElementById("fName").value.trim();
-
-        if (!certificateNumber || !studentName) {
-            throw new Error("Certificate Number aur Student Name zaroori hain.");
-        }
-
-        let photoPath = editingStudent?.photo_path || null;
-        let pdfPath = editingStudent?.pdf_path || null;
-
-        const photoFile = document.getElementById("fPhoto").files[0];
-        const pdfFile = document.getElementById("fPdf").files[0];
-
-        if (photoFile) {
-            photoPath = await uploadFile(photoFile, PHOTO_BUCKET);
-        }
-
-        if (pdfFile) {
-            pdfPath = await uploadFile(pdfFile, PDF_BUCKET);
-        }
-
-        const studentRecord = {
-            certificate_number: certificateNumber,
-            student_name: studentName,
-            father_name: document.getElementById("fFather").value.trim(),
-            registration_number: document.getElementById("fRegistration").value.trim(),
-            course_Name: document.getElementById("fCourse").value.trim(),
-            course_duration: document.getElementById("fDuration").value.trim(),
-            issue_date: document.getElementById("fIssueDate").value || null,
-            grade: document.getElementById("fGrade").value.trim(),
-            verification_status: document.getElementById("fStatus").value,
-            photo_path: photoPath,
-            pdf_path: pdfPath
-        };
-
-        let response;
-
-        if (editingStudent) {
-            response = await supabaseClient
-                .from("students")
-                .update(studentRecord)
-                .eq("id", editingStudent.id);
-        } else {
-            response = await supabaseClient
-                .from("students")
-                .insert([studentRecord]);
-        }
-
-        if (response.error) throw response.error;
-
-        showMessage(
-            editingStudent
-                ? "Student record updated successfully."
-                : "Student record added successfully.",
-            "success"
-        );
-
-        resetStudentForm();
-        await loadAdminStudents();
-
-    } catch (error) {
-        console.error(error);
-        showMessage(error.message || "Student record save nahi ho saka.");
-    } finally {
-        button.disabled = false;
-        button.textContent = editingStudent
-            ? "Update Student Record"
-            : "Save Student Record";
-    }
-});
-
-
-/* DELETE STUDENT */
-async function deleteStudent(id) {
-    const student = adminStudents.find(item => String(item.id) === String(id));
-    if (!student) return;
-
-    const confirmDelete = confirm(
-        "Kya aap is student record ko delete karna chahte hain?\n\n" +
-        student.student_name + " - " + student.certificate_number
-    );
-
-    if (!confirmDelete) return;
-
-    try {
-        const { error } = await supabaseClient
-            .from("students")
-            .delete()
-            .eq("id", id);
-
-        if (error) throw error;
-
-        showMessage("Student record deleted successfully.", "success");
-        await loadAdminStudents();
-
-    } catch (error) {
-        console.error(error);
-        showMessage(error.message || "Record delete nahi ho saka.");
-    }
-}
-
-
-/* CHECK EXISTING LOGIN SESSION */
-(async function checkAdminSession() {
-    try {
-        const { data } = await supabaseClient.auth.getSession();
-
-        if (data?.session) {
-            const email = document.getElementById("adminSignedInAs");
-            if (email) email.textContent = data.session.user.email;
-        }
-    } catch (error) {
-        console.error("Session check:", error);
-    }
-})();
+$('slInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchCertificate()});
+function showAdminMessage(msg,ok=false){$('adminMessage').textContent=msg;$('adminMessage').className='admin-message show '+(ok?'bg-green-100 text-green-800':'bg-red-100 text-red-800')}
+function clearAdminMessage(){$('adminMessage').className='admin-message';$('adminMessage').textContent=''}
+function showLogin(){$('adminLoginView').classList.remove('hidden');$('adminDashboardView').classList.add('hidden');$('adminLogoutBtn').classList.add('hidden')}
+function showDashboard(user){$('adminLoginView').classList.add('hidden');$('adminDashboardView').classList.remove('hidden');$('adminLogoutBtn').classList.remove('hidden');$('adminSignedInAs').textContent='Signed in as '+(user.email||'authorized admin')}
+async function adminLogin(){$('adminOverlay').classList.add('show');document.body.style.overflow='hidden';clearAdminMessage();try{const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;if(data.session){showDashboard(data.session.user);await loadAdminStudents()}else showLogin()}catch(e){showLogin();showAdminMessage(e.message)}}
+function closeAdminPanel(){$('adminOverlay').classList.remove('show');document.body.style.overflow=''}
+$('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();clearAdminMessage();let b=$('adminLoginSubmit');b.disabled=true;b.textContent='Signing in...';try{let {data,error}=await supabaseClient.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});if(error)throw error;$('adminPassword').value='';showDashboard(data.user);showAdminMessage('Login successful. Student records load ho rahe hain.',true);await loadAdminStudents()}catch(err){showLogin();showAdminMessage('Login nahi ho saka: '+err.message)}finally{b.disabled=false;b.textContent='Login Securely'}});
+async function adminLogout(){let {error}=await supabaseClient.auth.signOut();if(error){showAdminMessage(error.message);return}adminStudents=[];resetStudentForm();showLogin();$('studentsTableBody').innerHTML='<tr><td colspan="6" class="text-center py-8">Please login again.</td></tr>';showAdminMessage('Aap safely logout ho gaye.',true)}
+async function signedFileUrl(bucket,path){if(!path)return null;let {data,error}=await supabaseClient.storage.from(bucket).createSignedUrl(path,300);if(error){console.warn(error);return null}return data.signedUrl}
+async function loadAdminStudents(){clearAdminMessage();$('studentsTableBody').innerHTML='<tr><td colspan="6" class="text-center py-8">Loading records...</td></tr>';try{let {data,error}=await supabaseClient.from('students').select('id,certificate_number,student_name,father_name,registration_number,course_Name,course_duration,issue_date,grade,verification_status,photo_path,pdf_path').order('certificate_number',{ascending:true});if(error)throw error;adminStudents=data||[];let verified=adminStudents.filter(s=>String(s.verification_status||'').toLowerCase()==='verified').length;$('totalStudents').textContent=adminStudents.length;$('verifiedStudents').textContent=verified;$('unverifiedStudents').textContent=adminStudents.length-verified;await renderStudentTable()}catch(err){$('studentsTableBody').innerHTML='<tr><td colspan="6" class="text-red-600 py-8">Records load nahi hue: '+escapeHTML(err.message)+'</td></tr>';showAdminMessage('Database/RLS error: '+err.message+' — students table ki admin policy check karein.')}}
+async function renderStudentTable(){let q=$('studentSearch').value.trim().toLowerCase(),list=adminStudents.filter(s=>[s.certificate_number,s.student_name,s.registration_number,s.course_Name].some(v=>String(v||'').toLowerCase().includes(q)));$('studentCountLabel').textContent='Showing '+list.length+' of '+adminStudents.length+' records';if(!list.length){$('studentsTableBody').innerHTML='<tr><td colspan="6" class="text-center py-8">Koi record nahi mila.</td></tr>';return}
+ let rows=await Promise.all(list.map(async s=>{let [photo,pdf]=await Promise.all([signedFileUrl(PHOTO_BUCKET,s.photo_path),signedFileUrl(PDF_BUCKET,s.pdf_path)]),ok=String(s.verification_status||'').toLowerCase()==='verified';return `<tr><td class="font-bold">${escapeHTML(s.certificate_number)}</td><td>${escapeHTML(s.student_name)}<div class="text-xs text-gray-400">${escapeHTML(s.registration_number||'')}</div></td><td>${escapeHTML(s.course_Name||'')}</td><td><span class="px-2 py-1 rounded-full text-xs font-bold ${ok?'bg-green-100 text-green-700':'bg-red-100 text-red-700'}">${ok?'Verified':'Not Verified'}</span></td><td>${photo?`<a class="text-blue-700 underline mr-2" href="${photo}" target="_blank" rel="noopener">Photo</a>`:'No photo'}${pdf?`<a class="text-blue-700 underline" href="${pdf}" target="_blank" rel="noopener">PDF</a>`:' · No PDF'}</td><td><button class="text-blue-700 font-bold mr-3" data-edit="${escapeHTML(s.id)}">Edit</button><button class="text-red-600 font-bold" data-delete="${escapeHTML(s.id)}">Delete</button></td></tr>`}));$('studentsTableBody').innerHTML=rows.join('');$('studentsTableBody').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editStudent(b.dataset.edit));$('studentsTableBody').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteStudent(b.dataset.delete))}
+$('studentSearch').addEventListener('input',renderStudentTable);
+function resetStudentForm(){editingStudent=null;$('studentForm').reset();$('studentId').value='';$('studentFormTitle').textContent='Add New Student';$('saveStudentBtn').textContent='Save Student Record';$('currentPhotoText').textContent='';$('currentPdfText').textContent=''}
+function editStudent(id){let s=adminStudents.find(x=>String(x.id)===String(id));if(!s)return;editingStudent=s;$('studentId').value=s.id;$('fCertificate').value=s.certificate_number||'';$('fName').value=s.student_name||'';$('fFather').value=s.father_name||'';$('fRegistration').value=s.registration_number||'';$('fCourse').value=s.course_Name||'';$('fDuration').value=s.course_duration||'';$('fIssueDate').value=s.issue_date||'';$('fGrade').value=s.grade||'';$('fStatus').value=s.verification_status||'Not Verified';$('fPhoto').value='';$('fPdf').value='';$('currentPhotoText').textContent=s.photo_path?'Existing photo saved; new photo will replace it.':'No photo saved.';$('currentPdfText').textContent=s.pdf_pFath?'Existing PDF saved; new PDF will replace it.':'No PDF saved.';$('studentFormTitle').textContent='Edit Student Record';$('saveStudentBtn').textContent='Update Student Record';$('studentForm').scrollIntoView({behavior:'smooth'})}
+function safeFileName(n){return String(n||'file').normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-90)}
+async function uploadFile(bucket,file){if(!file)return null;let path='students/'+Date.now()+'_'+safeFileName(file.name),{data,error}=await supabaseClient.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false});if(error)throw error;return data.path}
+$('studentForm').addEventListener('submit',async e=>{e.preventDefault();clearAdminMessage();let btn=$('saveStudentBtn');btn.disabled=true;btn.textContent='Saving...';try{
+ let photo=$('fPhoto').files[0],pdf=$('fPdf').files[0];if(photo&&(!['image/jpeg','image/png','image/webp'].includes(photo.type)||photo.size>5*1024*1024))throw Error('Photo JPG/PNG/WebP ho aur 5 MB se chhoti ho.');if(pdf&&(pdf.type!=='application/pdf'||pdf.size>15*1024*1024))throw Error('PDF file 15 MB se chhoti honi chahiye.');
+ let {data:sd}=await supabaseClient.auth.getSession();if(!sd.session)throw Error('Session expire. Dobara login karein.');
+ let record={certificate_number:$('fCertificate').value.trim(),student_name:$('fName').value.trim(),father_name:$('fFather').value.trim()||null,registration_number:$('fRegistration').value.trim()||null,course_Name:$('fCourse').value.trim()||null,course_duration:$('fDuration').value.trim()||null,issue_date:$('fIssueDate').value||null,grade:$('fGrade').value.trim()||null,verification_status:$('fStatus').value};if(!record.certificate_number||!record.student_name)throw Error('Certificate Number aur Student Name zaroori hain.');
+ if(photo)record.photo_path=await uploadFile(PHOTO_BUCKET,photo);if(pdf)record.pdf_path=await uploadFile(PDF_BUCKET,pdf);
+ let result=editingStudent?await supabaseClient.from('students').update(record).eq('id',editingStudent.id).select('id').single():await supabaseClient.from('students').insert(record).select('id').single();if(result.error)throw result.error;
+ showAdminMessage(editingStudent?'Student record update ho gaya.':'Naya student record add ho gaya.',true);resetStudentForm();await loadAdminStudents();
+ }catch(err){console.error(err);showAdminMessage('Save nahi ho saka: '+err.message+' — database/storage policies check karni pad sakti hain.')}finally{btn.disabled=false;btn.textContent=editingStudent?'Update Student Record':'Save Student Record'}});
+async function deleteStudent(id){let s=adminStudents.find(x=>String(x.id)===String(id));if(!s||!confirm('Kya '+s.student_name+' ('+s.certificate_number+') ka record delete karna hai?'))return;try{let {error}=await supabaseClient.from('students').delete().eq('id',id);if(error)throw error;if(editingStudent&&String(editingStudent.id)===String(id))resetStudentForm();showAdminMessage('Student record delete ho gaya. Private storage files abhi delete nahi ki gayi hain.',true);await loadAdminStudents()}catch(err){showAdminMessage('Delete nahi ho saka: '+err.message)}}
+supabaseClient.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')showLogin()});
 </script>
-
-</body>
-</html>
+</body></html>
